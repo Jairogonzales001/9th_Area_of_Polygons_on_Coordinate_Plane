@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area of Polygons on Coordinate Plane</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Area of Polygons on Coordinate Plane</h1>
+            <p class="subtitle">Standard: MA.912.GR.3.4</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">0%</span>
+        </div>
+
+        <!-- Phase Navigation -->
+        <div class="phase-nav">
+            <div class="phase-dot active" data-phase="1">1</div>
+            <div class="phase-dot" data-phase="2">2</div>
+            <div class="phase-dot" data-phase="3">3</div>
+            <div class="phase-dot" data-phase="4">4</div>
+            <div class="phase-dot" data-phase="5">5</div>
+        </div>
+
+        <!-- Phase 1: Introduction -->
+        <div class="content-card active" id="phase1">
+            <div class="phase-header">
+                <span class="phase-number">Phase 1</span>
+                <h2>Introduction</h2>
+            </div>
+
+            <div class="objectives-box">
+                <h3>Learning Objectives</h3>
+                <ul>
+                    <li>Calculate area of polygons using coordinate geometry methods</li>
+                    <li>Apply formulas for area of triangles and quadrilaterals</li>
+                    <li>Use the coordinate plane to decompose complex polygons</li>
+                    <li>Solve real-world problems involving area on the coordinate plane</li>
+                </ul>
+            </div>
+
+            <div class="intro-content">
+                <h3>Finding Area on the Coordinate Plane</h3>
+                <p>When polygons are plotted on a coordinate plane, we can use the coordinates of their vertices to calculate their area precisely. This is incredibly useful in real-world applications like architecture, land surveying, and computer graphics!</p>
+
+                <div class="key-concepts">
+                    <h3>Essential Area Formulas</h3>
+                    <div class="concept-grid">
+                        <div class="concept-item">
+                            <h4>Rectangle</h4>
+                            <p>A = length x width</p>
+                            <small>A = l x w</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Triangle</h4>
+                            <p>A = 1/2 x base x height</p>
+                            <small>A = (1/2)bh</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Parallelogram</h4>
+                            <p>A = base x height</p>
+                            <small>A = bh</small>
+                        </div>
+                        <div class="concept-item">
+                            <h4>Trapezoid</h4>
+                            <p>A = 1/2(b1 + b2)h</p>
+                            <small>Average bases x height</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shoelace-section">
+                    <h3>The Shoelace Formula (Surveyor's Formula)</h3>
+                    <p>For ANY polygon with vertices listed in order, we can find the area using coordinates:</p>
+                    <div class="formula-highlight">
+                        A = (1/2)|x1(y2-yn) + x2(y3-y1) + x3(y4-y2) + ... + xn(y1-yn-1)|
+                    </div>
+                    <p>For a <strong>triangle</strong> with vertices (x1,y1), (x2,y2), (x3,y3):</p>
+                    <div class="formula-highlight">
+                        A = (1/2)|x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|
+                    </div>
+                    <p><em>The absolute value ensures we always get a positive area!</em></p>
+                </div>
+
+                <div class="definition-section">
+                    <h3>Methods for Finding Area</h3>
+                    <div class="formula-explanation">
+                        <div class="explanation-item">
+                            <h4>Method 1: Direct Formulas</h4>
+                            <p>When you can identify the shape:</p>
+                            <ul>
+                                <li>Find base and height from coordinates</li>
+                                <li>Use horizontal/vertical distances</li>
+                                <li>Apply the appropriate formula</li>
+                            </ul>
+                        </div>
+                        <div class="explanation-item">
+                            <h4>Method 2: Shoelace Formula</h4>
+                            <p>Works for any polygon:</p>
+                            <ol>
+                                <li>List vertices in order (clockwise or counterclockwise)</li>
+                                <li>Multiply diagonally and subtract</li>
+                                <li>Take half the absolute value</li>
+                            </ol>
+                        </div>
+                        <div class="explanation-item">
+                            <h4>Method 3: Decomposition</h4>
+                            <p>For complex shapes:</p>
+                            <ul>
+                                <li>Break into rectangles and triangles</li>
+                                <li>Calculate each part separately</li>
+                                <li>Add or subtract as needed</li>
+                            </ul>
+                        </div>
+                        <div class="explanation-item">
+                            <h4>Method 4: Enclosing Rectangle</h4>
+                            <p>Surround with a rectangle:</p>
+                            <ul>
+                                <li>Find area of enclosing rectangle</li>
+                                <li>Subtract unwanted triangles</li>
+                                <li>What remains is the polygon area</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="area-formulas">
+                    <h3>Quick Reference: Area Formulas</h3>
+                    <div class="formula-grid">
+                        <div class="formula-item">
+                            <h4>Square</h4>
+                            <div class="shape-icon">&#x25A1;</div>
+                            <p>A = s2</p>
+                            <small>side squared</small>
+                        </div>
+                        <div class="formula-item">
+                            <h4>Rectangle</h4>
+                            <div class="shape-icon">&#x25AD;</div>
+                            <p>A = l x w</p>
+                            <small>length times width</small>
+                        </div>
+                        <div class="formula-item">
+                            <h4>Triangle</h4>
+                            <div class="shape-icon">&#x25B3;</div>
+                            <p>A = (1/2)bh</p>
+                            <small>half base times height</small>
+                        </div>
+                        <div class="formula-item">
+                            <h4>Parallelogram</h4>
+                            <div class="shape-icon">&#x25B1;</div>
+                            <p>A = bh</p>
+                            <small>base times height</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>Example 1: Area of a Rectangle</h4>
+                    <p><strong>Given:</strong> Rectangle with vertices A(1, 2), B(7, 2), C(7, 5), D(1, 5)</p>
+                    <p><strong>Find:</strong> The area</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Length = |7 - 1| = <strong>6 units</strong></p>
+                    <p>Width = |5 - 2| = <strong>3 units</strong></p>
+                    <p><strong>Area = 6 x 3 = 18 square units</strong></p>
+                </div>
+
+                <div class="example-box">
+                    <h4>Example 2: Area of a Triangle (Using Formula)</h4>
+                    <p><strong>Given:</strong> Triangle with vertices A(0, 0), B(6, 0), C(3, 4)</p>
+                    <p><strong>Find:</strong> The area</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Base (along x-axis) = 6 units</p>
+                    <p>Height (perpendicular distance to C) = 4 units</p>
+                    <p><strong>Area = (1/2) x 6 x 4 = 12 square units</strong></p>
+                </div>
+
+                <div class="example-box">
+                    <h4>Example 3: Area Using Shoelace Formula</h4>
+                    <p><strong>Given:</strong> Triangle with vertices A(1, 1), B(4, 5), C(7, 2)</p>
+                    <p><strong>Find:</strong> The area using the Shoelace formula</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>A = (1/2)|x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|</p>
+                    <p>A = (1/2)|1(5-2) + 4(2-1) + 7(1-5)|</p>
+                    <p>A = (1/2)|1(3) + 4(1) + 7(-4)|</p>
+                    <p>A = (1/2)|3 + 4 - 28|</p>
+                    <p>A = (1/2)|-21| = (1/2)(21)</p>
+                    <p><strong>Area = 10.5 square units</strong></p>
+                </div>
+
+                <div class="example-box">
+                    <h4>Example 4: Real-World Application</h4>
+                    <p><strong>Problem:</strong> A landscaper needs to calculate the area of a triangular garden with vertices at A(0, 0), B(8, 0), and C(4, 6) where each unit represents 1 meter. If sod costs $3 per square meter, what is the total cost?</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Base = 8 meters, Height = 6 meters</p>
+                    <p>Area = (1/2) x 8 x 6 = <strong>24 square meters</strong></p>
+                    <p>Total Cost = 24 x $3 = <strong>$72</strong></p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="printWorksheet()">Print Worksheet</button>
+                <button class="btn btn-primary" onclick="nextPhase()">Continue to Videos</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Video -->
+        <div class="content-card" id="phase2">
+            <div class="phase-header">
+                <span class="phase-number">Phase 2</span>
+                <h2>Video Lessons</h2>
+            </div>
+
+            <h3 class="video-title">Video 1: Area Formulas Review</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/ZASBmoylCPc"
+                    title="Area Formulas"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Points - Area Formulas</h3>
+                <ul>
+                    <li>Rectangle: A = length x width</li>
+                    <li>Triangle: A = (1/2) x base x height</li>
+                    <li>Parallelogram: A = base x height</li>
+                    <li>Trapezoid: A = (1/2)(b1 + b2) x height</li>
+                    <li>Height must be perpendicular to the base</li>
+                </ul>
+            </div>
+
+            <h3 class="video-title">Video 2: Area of Triangles on Coordinate Plane</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/-oWLwKaNEks"
+                    title="Area of Triangles on Coordinate Plane"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Points - Triangles on Coordinate Plane</h3>
+                <ul>
+                    <li>Identify base along horizontal or vertical line when possible</li>
+                    <li>Height is perpendicular distance to opposite vertex</li>
+                    <li>Use Shoelace formula for triangles with no horizontal/vertical sides</li>
+                    <li>A = (1/2)|x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|</li>
+                    <li>Absolute value ensures positive area</li>
+                </ul>
+            </div>
+
+            <h3 class="video-title">Video 3: Area of Quadrilaterals</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/dcycXYIaSvY"
+                    title="Area of Quadrilaterals"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Points - Quadrilaterals</h3>
+                <ul>
+                    <li>Identify the type of quadrilateral first</li>
+                    <li>Rectangles/squares: use length x width</li>
+                    <li>Parallelograms: use base x height</li>
+                    <li>Complex shapes: decompose into triangles or use enclosing rectangle method</li>
+                    <li>Shoelace formula works for any quadrilateral</li>
+                </ul>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-primary" onclick="nextPhase()">Continue to Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Guided Practice -->
+        <div class="content-card" id="phase3">
+            <div class="phase-header">
+                <span class="phase-number">Phase 3</span>
+                <h2>Guided Practice</h2>
+            </div>
+
+            <!-- Exercise 1 -->
+            <div class="exercise-container" id="exercise1">
+                <h3>Exercise 1: Area of a Rectangle</h3>
+                <div class="problem-statement">
+                    <p>Find the area of a rectangle with vertices A(2, 1), B(8, 1), C(8, 4), D(2, 4).</p>
+                </div>
+
+                <div class="step-container visible active" id="ex1-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Find the length (horizontal distance). What is |8 - 2|?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex1('correct')">6</button>
+                        <button class="choice-btn" onclick="checkStep1Ex1('wrong1')">10</button>
+                        <button class="choice-btn" onclick="checkStep1Ex1('wrong2')">4</button>
+                    </div>
+                    <div class="result-badge" id="ex1-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step2">
+                    <p class="step-question"><strong>Step 2:</strong> Find the width (vertical distance). What is |4 - 1|?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex1('correct')">3</button>
+                        <button class="choice-btn" onclick="checkStep2Ex1('wrong1')">5</button>
+                        <button class="choice-btn" onclick="checkStep2Ex1('wrong2')">4</button>
+                    </div>
+                    <div class="result-badge" id="ex1-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step3">
+                    <p class="step-question"><strong>Step 3:</strong> Calculate the area. What is 6 x 3?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep3Ex1('correct')">18</button>
+                        <button class="choice-btn" onclick="checkStep3Ex1('wrong1')">9</button>
+                        <button class="choice-btn" onclick="checkStep3Ex1('wrong2')">24</button>
+                    </div>
+                    <div class="result-badge" id="ex1-result3"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step4">
+                    <div class="result-badge correct">
+                        Exercise Complete! The area of the rectangle is 18 square units.
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(1)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="exercise-container" id="exercise2" style="display: none;">
+                <h3>Exercise 2: Area of a Triangle (Base and Height)</h3>
+                <div class="problem-statement">
+                    <p>Find the area of a triangle with vertices A(0, 0), B(10, 0), C(5, 6).</p>
+                    <p>Notice: The base AB lies on the x-axis.</p>
+                </div>
+
+                <div class="step-container visible active" id="ex2-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Find the base (length of AB along x-axis). What is |10 - 0|?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex2('correct')">10</button>
+                        <button class="choice-btn" onclick="checkStep1Ex2('wrong1')">5</button>
+                        <button class="choice-btn" onclick="checkStep1Ex2('wrong2')">6</button>
+                    </div>
+                    <div class="result-badge" id="ex2-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step2">
+                    <p class="step-question"><strong>Step 2:</strong> Find the height (vertical distance from C to the base). What is the y-coordinate of C?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex2('correct')">6</button>
+                        <button class="choice-btn" onclick="checkStep2Ex2('wrong1')">5</button>
+                        <button class="choice-btn" onclick="checkStep2Ex2('wrong2')">10</button>
+                    </div>
+                    <div class="result-badge" id="ex2-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step3">
+                    <p class="step-question"><strong>Step 3:</strong> Apply the formula A = (1/2) x base x height. What is (1/2) x 10 x 6?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep3Ex2('correct')">30</button>
+                        <button class="choice-btn" onclick="checkStep3Ex2('wrong1')">60</button>
+                        <button class="choice-btn" onclick="checkStep3Ex2('wrong2')">16</button>
+                    </div>
+                    <div class="result-badge" id="ex2-result3"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step4">
+                    <div class="result-badge correct">
+                        Exercise Complete! The area of the triangle is 30 square units.
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(2)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div class="exercise-container" id="exercise3" style="display: none;">
+                <h3>Exercise 3: Area Using Shoelace Formula</h3>
+                <div class="problem-statement">
+                    <p>Find the area of a triangle with vertices A(1, 2), B(5, 2), C(3, 6).</p>
+                    <p>Use the Shoelace formula: A = (1/2)|x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|</p>
+                </div>
+
+                <div class="step-container visible active" id="ex3-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Calculate x1(y2-y3). What is 1(2-6)?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex3('correct')">-4</button>
+                        <button class="choice-btn" onclick="checkStep1Ex3('wrong1')">4</button>
+                        <button class="choice-btn" onclick="checkStep1Ex3('wrong2')">-2</button>
+                    </div>
+                    <div class="result-badge" id="ex3-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step2">
+                    <p class="step-question"><strong>Step 2:</strong> Calculate x2(y3-y1). What is 5(6-2)?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex3('correct')">20</button>
+                        <button class="choice-btn" onclick="checkStep2Ex3('wrong1')">-20</button>
+                        <button class="choice-btn" onclick="checkStep2Ex3('wrong2')">15</button>
+                    </div>
+                    <div class="result-badge" id="ex3-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step3">
+                    <p class="step-question"><strong>Step 3:</strong> Calculate x3(y1-y2). What is 3(2-2)?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep3Ex3('correct')">0</button>
+                        <button class="choice-btn" onclick="checkStep3Ex3('wrong1')">6</button>
+                        <button class="choice-btn" onclick="checkStep3Ex3('wrong2')">3</button>
+                    </div>
+                    <div class="result-badge" id="ex3-result3"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step4">
+                    <p class="step-question"><strong>Step 4:</strong> Add the values and apply formula: A = (1/2)|(-4) + 20 + 0| = (1/2)|16|. What is the area?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep4Ex3('correct')">8</button>
+                        <button class="choice-btn" onclick="checkStep4Ex3('wrong1')">16</button>
+                        <button class="choice-btn" onclick="checkStep4Ex3('wrong2')">-8</button>
+                    </div>
+                    <div class="result-badge" id="ex3-result4"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step5">
+                    <div class="result-badge correct">
+                        Exercise Complete! The area is 8 square units.
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(3)">Next Exercise</button>
+                </div>
+            </div>
+
+            <!-- Exercise 4 -->
+            <div class="exercise-container" id="exercise4" style="display: none;">
+                <h3>Exercise 4: Real-World Application</h3>
+                <div class="problem-statement">
+                    <p>A park has a rectangular plot with vertices at A(0, 0), B(12, 0), C(12, 8), D(0, 8).</p>
+                    <p>Each unit represents 10 feet. If grass seed costs $0.50 per square foot, what is the total cost?</p>
+                </div>
+
+                <div class="step-container visible active" id="ex4-step1">
+                    <p class="step-question"><strong>Step 1:</strong> Find the length in units. What is |12 - 0|?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep1Ex4('correct')">12</button>
+                        <button class="choice-btn" onclick="checkStep1Ex4('wrong1')">8</button>
+                        <button class="choice-btn" onclick="checkStep1Ex4('wrong2')">20</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result1"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step2">
+                    <p class="step-question"><strong>Step 2:</strong> Find the width in units. What is |8 - 0|?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep2Ex4('correct')">8</button>
+                        <button class="choice-btn" onclick="checkStep2Ex4('wrong1')">12</button>
+                        <button class="choice-btn" onclick="checkStep2Ex4('wrong2')">4</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result2"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step3">
+                    <p class="step-question"><strong>Step 3:</strong> Calculate area in square units. What is 12 x 8?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep3Ex4('correct')">96</button>
+                        <button class="choice-btn" onclick="checkStep3Ex4('wrong1')">20</button>
+                        <button class="choice-btn" onclick="checkStep3Ex4('wrong2')">40</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result3"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step4">
+                    <p class="step-question"><strong>Step 4:</strong> Convert to square feet. Each unit = 10 ft, so 1 sq unit = 100 sq ft. What is 96 x 100?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep4Ex4('correct')">9600</button>
+                        <button class="choice-btn" onclick="checkStep4Ex4('wrong1')">960</button>
+                        <button class="choice-btn" onclick="checkStep4Ex4('wrong2')">96000</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result4"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step5">
+                    <p class="step-question"><strong>Step 5:</strong> Calculate total cost. What is 9600 x $0.50?</p>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="checkStep5Ex4('correct')">$4800</button>
+                        <button class="choice-btn" onclick="checkStep5Ex4('wrong1')">$480</button>
+                        <button class="choice-btn" onclick="checkStep5Ex4('wrong2')">$48000</button>
+                    </div>
+                    <div class="result-badge" id="ex4-result5"></div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step6">
+                    <div class="result-badge correct">
+                        Exercise Complete! The total cost for grass seed is $4,800.
+                    </div>
+                    <button class="btn btn-primary" onclick="completeExercise(4)">Continue to Independent Practice</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-primary" onclick="nextPhase()" id="phase3Next" disabled>Continue to Independent Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Independent Practice -->
+        <div class="content-card" id="phase4">
+            <div class="phase-header">
+                <span class="phase-number">Phase 4</span>
+                <h2>Independent Practice</h2>
+            </div>
+
+            <div class="score-display">
+                <h3>Current Score</h3>
+                <div class="score-number"><span id="independentScore">0</span>/20</div>
+            </div>
+
+            <!-- Question 1 -->
+            <div class="independent-problem">
+                <h4>Question 1</h4>
+                <p class="problem-text">Find the area of a rectangle with vertices A(0, 0), B(5, 0), C(5, 4), D(0, 4).</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(1, 'correct')">20 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(1, 'wrong1')">18 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(1, 'wrong2')">9 square units</button>
+                </div>
+                <span class="result-inline" id="ind1-result"></span>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="independent-problem">
+                <h4>Question 2</h4>
+                <p class="problem-text">Find the area of a triangle with base 8 units and height 6 units.</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(2, 'correct')">24 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(2, 'wrong1')">48 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(2, 'wrong2')">14 square units</button>
+                </div>
+                <span class="result-inline" id="ind2-result"></span>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="independent-problem">
+                <h4>Question 3</h4>
+                <p class="problem-text">A square has vertices at A(2, 2), B(6, 2), C(6, 6), D(2, 6). What is its area?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(3, 'correct')">16 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(3, 'wrong1')">8 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(3, 'wrong2')">12 square units</button>
+                </div>
+                <span class="result-inline" id="ind3-result"></span>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="independent-problem">
+                <h4>Question 4</h4>
+                <p class="problem-text">What is the formula for the area of a triangle?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(4, 'correct')">A = (1/2)bh</button>
+                    <button class="choice-btn" onclick="checkIndependent(4, 'wrong1')">A = bh</button>
+                    <button class="choice-btn" onclick="checkIndependent(4, 'wrong2')">A = 2bh</button>
+                </div>
+                <span class="result-inline" id="ind4-result"></span>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="independent-problem">
+                <h4>Question 5</h4>
+                <p class="problem-text">Find the area of a triangle with vertices A(0, 0), B(6, 0), C(0, 8).</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(5, 'correct')">24 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(5, 'wrong1')">48 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(5, 'wrong2')">14 square units</button>
+                </div>
+                <span class="result-inline" id="ind5-result"></span>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="independent-problem">
+                <h4>Question 6</h4>
+                <p class="problem-text">A parallelogram has base 9 units and height 5 units. What is its area?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(6, 'correct')">45 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(6, 'wrong1')">22.5 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(6, 'wrong2')">14 square units</button>
+                </div>
+                <span class="result-inline" id="ind6-result"></span>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="independent-problem">
+                <h4>Question 7</h4>
+                <p class="problem-text">Using the Shoelace formula for triangle A(0,0), B(4,0), C(2,3): Calculate x1(y2-y3) = 0(0-3).</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(7, 'correct')">0</button>
+                    <button class="choice-btn" onclick="checkIndependent(7, 'wrong1')">-3</button>
+                    <button class="choice-btn" onclick="checkIndependent(7, 'wrong2')">3</button>
+                </div>
+                <span class="result-inline" id="ind7-result"></span>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="independent-problem">
+                <h4>Question 8</h4>
+                <p class="problem-text">A rectangle on a coordinate plane has length 7 and width 4. What is its area?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(8, 'correct')">28 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(8, 'wrong1')">22 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(8, 'wrong2')">11 square units</button>
+                </div>
+                <span class="result-inline" id="ind8-result"></span>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="independent-problem">
+                <h4>Question 9</h4>
+                <p class="problem-text">A trapezoid has parallel bases of 6 and 10 units, and height of 4 units. What is its area?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(9, 'correct')">32 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(9, 'wrong1')">40 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(9, 'wrong2')">24 square units</button>
+                </div>
+                <span class="result-inline" id="ind9-result"></span>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="independent-problem">
+                <h4>Question 10</h4>
+                <p class="problem-text">A triangle has vertices at A(1, 1), B(7, 1), C(4, 5). What is the length of the base AB?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(10, 'correct')">6 units</button>
+                    <button class="choice-btn" onclick="checkIndependent(10, 'wrong1')">8 units</button>
+                    <button class="choice-btn" onclick="checkIndependent(10, 'wrong2')">4 units</button>
+                </div>
+                <span class="result-inline" id="ind10-result"></span>
+            </div>
+
+            <!-- Question 11 -->
+            <div class="independent-problem">
+                <h4>Question 11</h4>
+                <p class="problem-text">Using the same triangle from Q10 (base = 6, height = 4), what is the area?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(11, 'correct')">12 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(11, 'wrong1')">24 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(11, 'wrong2')">10 square units</button>
+                </div>
+                <span class="result-inline" id="ind11-result"></span>
+            </div>
+
+            <!-- Question 12 -->
+            <div class="independent-problem">
+                <h4>Question 12</h4>
+                <p class="problem-text">A garden plot has vertices A(0,0), B(10,0), C(10,5), D(0,5). Each unit = 1 meter. If fertilizer costs $2 per sq meter, what is the total cost?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(12, 'correct')">$100</button>
+                    <button class="choice-btn" onclick="checkIndependent(12, 'wrong1')">$50</button>
+                    <button class="choice-btn" onclick="checkIndependent(12, 'wrong2')">$30</button>
+                </div>
+                <span class="result-inline" id="ind12-result"></span>
+            </div>
+
+            <!-- Question 13 -->
+            <div class="independent-problem">
+                <h4>Question 13</h4>
+                <p class="problem-text">What formula is derived from the Pythagorean Theorem and used to find the area of any polygon using coordinates?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(13, 'correct')">Shoelace Formula</button>
+                    <button class="choice-btn" onclick="checkIndependent(13, 'wrong1')">Distance Formula</button>
+                    <button class="choice-btn" onclick="checkIndependent(13, 'wrong2')">Midpoint Formula</button>
+                </div>
+                <span class="result-inline" id="ind13-result"></span>
+            </div>
+
+            <!-- Question 14 -->
+            <div class="independent-problem">
+                <h4>Question 14</h4>
+                <p class="problem-text">Find the area of a rectangle with vertices at (-3, -2), (5, -2), (5, 4), (-3, 4).</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(14, 'correct')">48 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(14, 'wrong1')">24 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(14, 'wrong2')">14 square units</button>
+                </div>
+                <span class="result-inline" id="ind14-result"></span>
+            </div>
+
+            <!-- Question 15 -->
+            <div class="independent-problem">
+                <h4>Question 15</h4>
+                <p class="problem-text">A triangle has area 36 square units and base 12 units. What is the height?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(15, 'correct')">6 units</button>
+                    <button class="choice-btn" onclick="checkIndependent(15, 'wrong1')">3 units</button>
+                    <button class="choice-btn" onclick="checkIndependent(15, 'wrong2')">24 units</button>
+                </div>
+                <span class="result-inline" id="ind15-result"></span>
+            </div>
+
+            <!-- Question 16 -->
+            <div class="independent-problem">
+                <h4>Question 16</h4>
+                <p class="problem-text">For the Shoelace formula, why do we use absolute value?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(16, 'correct')">To ensure a positive area</button>
+                    <button class="choice-btn" onclick="checkIndependent(16, 'wrong1')">To make calculations easier</button>
+                    <button class="choice-btn" onclick="checkIndependent(16, 'wrong2')">To find the perimeter</button>
+                </div>
+                <span class="result-inline" id="ind16-result"></span>
+            </div>
+
+            <!-- Question 17 -->
+            <div class="independent-problem">
+                <h4>Question 17</h4>
+                <p class="problem-text">A square plot of land has vertices at (0,0), (15,0), (15,15), (0,15). Each unit = 2 feet. What is the area in square feet?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(17, 'correct')">900 sq ft</button>
+                    <button class="choice-btn" onclick="checkIndependent(17, 'wrong1')">225 sq ft</button>
+                    <button class="choice-btn" onclick="checkIndependent(17, 'wrong2')">450 sq ft</button>
+                </div>
+                <span class="result-inline" id="ind17-result"></span>
+            </div>
+
+            <!-- Question 18 -->
+            <div class="independent-problem">
+                <h4>Question 18</h4>
+                <p class="problem-text">What is the area of a parallelogram with base 12 and height 7?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(18, 'correct')">84 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(18, 'wrong1')">42 square units</button>
+                    <button class="choice-btn" onclick="checkIndependent(18, 'wrong2')">19 square units</button>
+                </div>
+                <span class="result-inline" id="ind18-result"></span>
+            </div>
+
+            <!-- Question 19 -->
+            <div class="independent-problem">
+                <h4>Question 19</h4>
+                <p class="problem-text">Which method involves surrounding a polygon with a rectangle and subtracting unwanted areas?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(19, 'correct')">Enclosing Rectangle Method</button>
+                    <button class="choice-btn" onclick="checkIndependent(19, 'wrong1')">Decomposition Method</button>
+                    <button class="choice-btn" onclick="checkIndependent(19, 'wrong2')">Direct Formula Method</button>
+                </div>
+                <span class="result-inline" id="ind19-result"></span>
+            </div>
+
+            <!-- Question 20 -->
+            <div class="independent-problem">
+                <h4>Question 20</h4>
+                <p class="problem-text">A triangular flower bed has vertices at A(0,0), B(8,0), C(4,10). A landscape company charges $5 per square unit. What is the total cost?</p>
+                <div class="choices">
+                    <button class="choice-btn" onclick="checkIndependent(20, 'correct')">$200</button>
+                    <button class="choice-btn" onclick="checkIndependent(20, 'wrong1')">$400</button>
+                    <button class="choice-btn" onclick="checkIndependent(20, 'wrong2')">$80</button>
+                </div>
+                <span class="result-inline" id="ind20-result"></span>
+            </div>
+
+            <div id="finalScore" class="score-display">
+                <h3>Final Score</h3>
+                <div class="score-number" id="finalScoreNumber">0/20</div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevPhase()">Back</button>
+                <button class="btn btn-primary" onclick="nextPhase()" id="phase4Next" disabled>View Results</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Completion -->
+        <div class="content-card" id="phase5">
+            <div class="phase-header">
+                <span class="phase-number">Phase 5</span>
+                <h2>Lesson Complete!</h2>
+            </div>
+
+            <div class="completion-content">
+                <div class="completion-icon">&#127942;</div>
+                <div class="completion-message">
+                    <h3>Congratulations!</h3>
+                    <p>You have completed the Area of Polygons on Coordinate Plane lesson.</p>
+                </div>
+
+                <div class="results-summary">
+                    <h4>Your Results</h4>
+                    <div class="result-item">
+                        <span>Guided Practice Exercises</span>
+                        <span>4/4 Complete</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Independent Practice</span>
+                        <span id="finalIndScore">0/20</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Overall Score</span>
+                        <span id="overallScore">0/24</span>
+                    </div>
+                </div>
+
+                <div class="key-takeaways" style="background: #f0fdf4; padding: 20px; border-radius: 12px; margin: 20px 0; text-align: left;">
+                    <h4 style="color: #059669; margin-bottom: 15px;">Key Takeaways</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Rectangle area = length x width</li>
+                        <li>Triangle area = (1/2) x base x height</li>
+                        <li>Parallelogram area = base x height</li>
+                        <li>Trapezoid area = (1/2)(b1 + b2) x height</li>
+                        <li>Shoelace formula works for any polygon with known vertices</li>
+                        <li>Complex shapes can be decomposed into simpler shapes</li>
+                        <li>The enclosing rectangle method subtracts unwanted areas</li>
+                    </ul>
+                </div>
+
+                <div id="printResults" style="display: none;">
+                    <h4>Independent Practice Results</h4>
+                    <div id="printIndependentResults"></div>
+                    <p><strong>Score: <span id="printFinalScore">0</span>/20 (<span id="printPercentage">0</span>%)</strong></p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="printResults()">Print Results</button>
+                <button class="btn btn-primary" onclick="restartLesson()">Restart Lesson</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
